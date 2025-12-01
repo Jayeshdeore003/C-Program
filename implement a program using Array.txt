@@ -1,0 +1,55 @@
+#include <stdio.h>
+
+void readMatrix(int matrix[10][10], int rows, int cols, char name) {
+    printf("Enter elements of Matrix %c (%d x %d):\n", name, rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("%c[%d][%d]: ", name, i, j);
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+}
+
+void displayMatrix(int matrix[10][10], int rows, int cols, char name) {
+    printf("\nMatrix %c (%d x %d):\n", name, rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("%4d", matrix[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+void multiplyMatrices(int A[10][10], int B[10][10], int C[10][10], int m, int n, int p) {
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < p; j++) {
+            C[i][j] = 0;
+            for (int k = 0; k < n; k++) {
+                C[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+}
+
+int main() {
+    int A[10][10], B[10][10], C[10][10];
+    int m, n, p;
+
+    printf("Enter rows and columns for Matrix A (m x n): ");
+    scanf("%d%d", &m, &n);
+
+    printf("Enter columns for Matrix B (n x p): ");
+    scanf("%d", &p);
+
+    readMatrix(A, m, n, 'A');
+    readMatrix(B, n, p, 'B');
+
+    displayMatrix(A, m, n, 'A');
+    displayMatrix(B, n, p, 'B');
+
+    multiplyMatrices(A, B, C, m, n, p);
+
+    displayMatrix(C, m, p, 'C');
+
+    return 0;
+}

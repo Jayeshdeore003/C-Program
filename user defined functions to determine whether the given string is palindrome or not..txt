@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <string.h>
+
+// Function to check if a string is a palindrome
+int isPalindrome(char str[]) {
+    int length = strlen(str);
+    int i, j;
+
+    // Iterate from both ends of the string inwards
+    for (i = 0, j = length - 1; i < j; i++, j--) {
+        // If characters at corresponding positions do not match, it's not a palindrome
+        if (str[i] != str[j]) {
+            return 0; // Not a palindrome
+        }
+    }
+    return 1; // It is a palindrome
+}
+
+int main() {
+    char inputString[100];
+
+    printf("Enter a string: ");
+    scanf("%s", inputString); // Read the string from user input
+
+    // Call the user-defined function and print the result
+    if (isPalindrome(inputString)) {
+        printf("\"%s\" is a palindrome.\n", inputString);
+    } else {
+        printf("\"%s\" is not a palindrome.\n", inputString);
+    }
+
+    return 0;
+}
